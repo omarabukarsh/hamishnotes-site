@@ -1,6 +1,8 @@
 /* رابط التطبيق على Google Play: ضعه هنا يوم النشر فتتحول كل عبارات «قريبًا» في الموقع إلى زر تحميل.
    مثال: 'https://play.google.com/store/apps/details?id=com.hamishnotes.app' */
 const PLAY_URL = '';
+/* رابط التطبيق على App Store: مستقل عن الأول، والمتجر الذي لا رابط له يبقى «قريبًا» */
+const APP_STORE_URL = '';
 
 const root = document.documentElement;
 const store = {
@@ -46,12 +48,18 @@ $('#theme').addEventListener('click', () => {
 });
 
 /* ---------- رابط المتجر ---------- */
-if (PLAY_URL) $$('[data-play]').forEach(e => {
-  const a = document.createElement('a');
-  a.className = 'btn white';
-  a.href = PLAY_URL;
-  a.innerHTML = '<span data-lang="ar">حمّله من Google Play</span><span data-lang="en">Get it on Google Play</span>';
-  e.replaceWith(a);
+const STORES = [['Google Play', 'Google Play', PLAY_URL], ['App Store', 'the App Store', APP_STORE_URL]];
+if (PLAY_URL || APP_STORE_URL) $$('[data-play]').forEach(e => {
+  const made = STORES.map(([ar, en, url]) => {
+    const n = document.createElement(url ? 'a' : 'span');
+    n.className = url ? 'btn white' : 'soon';
+    if (url) n.href = url;
+    n.innerHTML = url
+      ? `<span data-lang="ar">حمّله من ${ar}</span><span data-lang="en">Get it on ${en}</span>`
+      : `<span data-lang="ar">قريبًا على ${ar}</span><span data-lang="en">Coming soon to ${en}</span>`;
+    return n;
+  });
+  e.replaceWith(...made);
 });
 
 /* ---------- الدفتر الحي ---------- */
