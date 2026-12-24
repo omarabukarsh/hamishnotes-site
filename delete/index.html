@@ -3,91 +3,82 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>حذف الحساب · Delete your account · special notebooks</title>
+<title data-ar="حذف الحساب: special notebooks" data-en="Delete your account: special notebooks">حذف الحساب: special notebooks</title>
 <meta name="description" content="How to delete your special notebooks account (com.hamishnotes.app, by Hamish Studio) and the data stored on our servers.">
-<link rel="icon" href="../logo.png">
-<style>
-@font-face{font-family:Alm;src:url(../almarai_regular.ttf);font-weight:400}
-@font-face{font-family:Alm;src:url(../almarai_bold.ttf);font-weight:700}
-@font-face{font-family:AlmX;src:url(../almarai_extrabold.ttf);font-weight:800}
-:root{--bg:#FAF4E6;--card:#fff;--line:#EADFC8;--text:#1E2A44;--muted:#667085;--red:#B0413E;--green:#2E9D6B;--navy:#1B365D}
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Alm,system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.7}
-main{max-width:760px;margin:0 auto;padding:32px 16px 48px}
-header{display:flex;align-items:center;gap:14px}
-header img{width:56px;height:56px;border-radius:16px;background:#FFFDF7;border:1px solid var(--line)}
-.brand{font-family:AlmX;font-weight:800;font-size:24px;line-height:1.2}
-.sub{font-size:12px;color:var(--muted)}
-.lang{margin-inline-start:auto;font:700 13px Alm;color:var(--navy);background:#fff;border:1px solid var(--line);border-radius:12px;padding:6px 12px;cursor:pointer}
-h1{font-family:AlmX;font-weight:800;font-size:34px;line-height:1.25;margin-top:28px}
-.lead{color:var(--muted);margin-top:8px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px 22px;margin-top:14px}
-h2{font-size:17px}
-.btn{display:inline-block;margin-top:14px;background:var(--text);color:#fff;font-weight:700;padding:11px 22px;border-radius:24px;text-decoration:none}
-.cols{display:flex;gap:14px;flex-wrap:wrap}
-.cols .card{flex:1 1 260px}
-ul{padding-inline-start:20px;margin-top:6px;font-size:14px}
-.red{color:var(--red)}.green{color:var(--green)}
-footer{font-size:12px;color:var(--muted);margin-top:22px}
-[data-lang]{display:none}
-html[lang=ar] [data-lang=ar],html[lang=en] [data-lang=en]{display:block}
-</style>
+<link rel="canonical" href="https://omarabukarsh.github.io/hamishnotes-site/delete/">
+<link rel="alternate" hreflang="ar" href="https://omarabukarsh.github.io/hamishnotes-site/delete/">
+<link rel="alternate" hreflang="en" href="https://omarabukarsh.github.io/hamishnotes-site/delete/?lang=en">
+<meta property="og:title" content="حذف الحساب: special notebooks">
+<meta property="og:description" content="How to delete your special notebooks account (com.hamishnotes.app, by Hamish Studio) and the data stored on our servers.">
+<meta property="og:image" content="https://omarabukarsh.github.io/hamishnotes-site/assets/og.png">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0B3D83">
+<link rel="icon" href="../assets/icon.png">
+<link rel="apple-touch-icon" href="../assets/icon.png">
+<link rel="preload" href="../assets/fonts/almarai_extrabold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/almarai_regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<script>
+(function(d,q,l,t){try{l=localStorage.getItem('lang');t=localStorage.getItem('theme')}catch(e){}
+l=(q=='en'||q=='ar')?q:(l=='en'?'en':'ar');d.lang=l;d.dir=l=='ar'?'rtl':'ltr';
+if(!t)t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';d.dataset.theme=t})(document.documentElement,new URLSearchParams(location.search).get('lang'))
+</script>
 </head>
 <body>
-<main>
-<header>
-  <img src="../logo.png" alt="">
-  <div><div class="brand">special notebooks</div><div class="sub">Hamish Studio · com.hamishnotes.app</div></div>
-  <button class="lang" id="lang" type="button">English</button>
-</header>
-
-<section data-lang="ar">
-  <h1>حذف حساب special notebooks</h1>
-  <p class="lead">يمكنك حذف حسابك وكل بياناته المحفوظة على خوادمنا في أي وقت، من التطبيق أو من هذه الصفحة.</p>
-  <div class="card"><h2>من داخل التطبيق (الأسرع)</h2>
-    <p>افتح special notebooks ← <b>الإعدادات</b> ← <b>الحساب</b> ← <b class="red">حذف حسابي</b>، ثم أكّد. يُحذف الحساب فورًا.</p></div>
-  <div class="card"><h2>بدون التطبيق</h2>
+<a class="skip" href="#main"><span data-lang="ar">انتقل إلى المحتوى</span><span data-lang="en" lang="en" dir="ltr">Skip to content</span></a>
+<header class="top"><div class="wrap">
+<a class="brand" data-in href="../" dir="ltr"><img src="../assets/icon.png" alt="" width="36" height="36">special notebooks</a>
+<nav class="tabs" aria-label="صفحات الموقع" data-label-ar="صفحات الموقع" data-label-en="Site pages"><a data-in href="../"><span data-lang="ar">الرئيسية</span><span data-lang="en" lang="en" dir="ltr">Home</span></a><a data-in href="../features/"><span data-lang="ar">المزايا</span><span data-lang="en" lang="en" dir="ltr">Features</span></a><a data-in href="../support/"><span data-lang="ar">المساعدة</span><span data-lang="en" lang="en" dir="ltr">Help</span></a><a data-in href="../delete/" aria-current="page"><span data-lang="ar">حذف الحساب</span><span data-lang="en" lang="en" dir="ltr">Delete account</span></a></nav>
+<div class="tools"><button type="button" id="theme" aria-label="تبديل المظهر الفاتح والداكن" data-label-ar="تبديل المظهر الفاتح والداكن" data-label-en="Switch light and dark"><svg class="i moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20,14.5A8,8 0,1 1,9.5 4A6.5,6.5 0,0 0,20 14.5Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><svg class="i sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg></button><button type="button" id="lang" lang="en">English</button></div>
+</div></header>
+<main id="main">
+<section class="page on-blue"><div class="wrap"><div data-lang="ar"><h1>حذف حساب special notebooks</h1><p>يمكنك حذف حسابك وكل بياناته المحفوظة على خوادمنا في أي وقت، من التطبيق أو من هذه الصفحة.</p></div><div data-lang="en" lang="en" dir="ltr"><h1>Delete your special notebooks account</h1><p>You can delete your account and all of its data stored on our servers at any time, from the app or from this page.</p></div></div></section>
+<div class="wrap doc"><aside class="toc"><nav aria-label="محتويات الصفحة" data-label-ar="محتويات الصفحة" data-label-en="On this page"><div data-lang="ar"><a href="#ar-1">من داخل التطبيق (الأسرع)</a><a href="#ar-2">بدون التطبيق</a></div><div data-lang="en" lang="en" dir="ltr"><a href="#en-1">In the app (fastest)</a><a href="#en-2">Without the app</a></div></nav></aside><article><div data-lang="ar">
+  
+  
+  <section id="ar-1"><h2>من داخل التطبيق (الأسرع)</h2>
+    <p>افتح special notebooks ← <b>الإعدادات</b> ← <b>الحساب</b> ← <b class="red">حذف حسابي</b>، ثم أكّد. يُحذف الحساب فورًا.</p></section>
+  <section id="ar-2"><h2>بدون التطبيق</h2>
     <p>أرسل رسالة من <b>البريد المرتبط بحسابك</b> إلى <b>studio.hamish@gmail.com</b> بعنوان «حذف حسابي». نحذف الحساب خلال 7 أيام ونرسل لك تأكيدًا.</p>
-    <a class="btn" href="mailto:studio.hamish@gmail.com?subject=%D8%AD%D8%B0%D9%81%20%D8%AD%D8%B3%D8%A7%D8%A8%D9%8A%20%2F%20Delete%20my%20account">إرسال طلب الحذف بالبريد</a></div>
-  <div class="cols">
-    <div class="card"><h2 class="red">ما يُحذف</h2><ul>
+    <a class="btn" href="mailto:studio.hamish@gmail.com?subject=%D8%AD%D8%B0%D9%81%20%D8%AD%D8%B3%D8%A7%D8%A8%D9%8A%20%2F%20Delete%20my%20account">إرسال طلب الحذف بالبريد</a></section>
+  <section><div class="pair">
+    <div><h2 class="red">ما يُحذف</h2><ul>
       <li>حسابك (البريد الإلكتروني والاسم)</li>
       <li>سجل اشتراكك وبيانات التحقق من الشراء</li>
       <li>سجلات فحص سلامة التطبيق المرتبطة بك</li>
       <li>سجلك لدى RevenueCat (مزوّد إدارة الاشتراك)</li></ul></div>
-    <div class="card"><h2 class="green">ما لا يُحذف</h2><ul>
+    <div><h2 class="green">ما لا يُحذف</h2><ul>
       <li>مستنداتك وملاحظاتك: على جهازك فقط، ولم تُرفع إلينا أصلًا</li>
       <li>فواتير الشراء: تحتفظ بها Google Play حسب سياستها</li></ul></div>
-  </div>
-  <footer>عند حذف الحساب نلغي تجديد اشتراكك في Google Play تلقائيًا، فلا تُخصم منك مبالغ جديدة. · <a href="../privacy/">سياسة الخصوصية</a> · <a href="../terms/">شروط الاستخدام</a> · <a href="../terms/">شروط الاستخدام</a> · <a href="../terms/">شروط الاستخدام</a></footer>
-</section>
-
-<section data-lang="en" dir="ltr">
-  <h1>Delete your special notebooks account</h1>
-  <p class="lead">You can delete your account and all of its data stored on our servers at any time, from the app or from this page.</p>
-  <div class="card"><h2>In the app (fastest)</h2>
-    <p>Open special notebooks → <b>Settings</b> → <b>Account</b> → <b class="red">Delete my account</b>, then confirm. The account is deleted right away.</p></div>
-  <div class="card"><h2>Without the app</h2>
+  </div></section>
+  <section><p>عند حذف الحساب نلغي تجديد اشتراكك في Google Play تلقائيًا، فلا تُخصم منك مبالغ جديدة.</p></section>
+</div><div data-lang="en" lang="en" dir="ltr">
+  
+  
+  <section id="en-1"><h2>In the app (fastest)</h2>
+    <p>Open special notebooks → <b>Settings</b> → <b>Account</b> → <b class="red">Delete my account</b>, then confirm. The account is deleted right away.</p></section>
+  <section id="en-2"><h2>Without the app</h2>
     <p>Email <b>studio.hamish@gmail.com</b> from <b>the address linked to your account</b> with the subject “Delete my account”. We delete the account within 7 days and send you a confirmation.</p>
-    <a class="btn" href="mailto:studio.hamish@gmail.com?subject=Delete%20my%20account">Email a deletion request</a></div>
-  <div class="cols">
-    <div class="card"><h2 class="red">What is deleted</h2><ul>
+    <a class="btn" href="mailto:studio.hamish@gmail.com?subject=Delete%20my%20account">Email a deletion request</a></section>
+  <section><div class="pair">
+    <div><h2 class="red">What is deleted</h2><ul>
       <li>Your account (email address and name)</li>
       <li>Your subscription record and purchase verification data</li>
       <li>App integrity check records linked to you</li>
       <li>Your record at RevenueCat (our subscription provider)</li></ul></div>
-    <div class="card"><h2 class="green">What is not deleted</h2><ul>
+    <div><h2 class="green">What is not deleted</h2><ul>
       <li>Your documents and notes: they live only on your device and were never uploaded to us</li>
       <li>Purchase receipts: kept by Google Play under its own policy</li></ul></div>
-  </div>
-  <footer>When you delete your account we cancel your Google Play subscription renewal automatically, so you won’t be charged again. · <a href="../privacy/?lang=en">Privacy policy</a> · <a href="../terms/?lang=en">Terms of use</a> · <a href="../terms/?lang=en">Terms of use</a> · <a href="../terms/?lang=en">Terms of use</a></footer>
-</section>
+  </div></section>
+  <section><p>When you delete your account we cancel your Google Play subscription renewal automatically, so you won’t be charged again.</p></section>
+</div></article></div>
 </main>
-<script>
-const root = document.documentElement, btn = document.getElementById('lang');
-function set(l){ root.lang = l; root.dir = l === 'ar' ? 'rtl' : 'ltr'; btn.textContent = l === 'ar' ? 'English' : 'العربية'; }
-set(new URLSearchParams(location.search).get('lang') === 'en' ? 'en' : 'ar');
-btn.onclick = () => set(root.lang === 'ar' ? 'en' : 'ar');
-</script>
+<footer class="foot"><div class="wrap">
+<div><a class="brand" data-in href="../" dir="ltr"><img src="../assets/icon.png" alt="" width="36" height="36">special notebooks</a>
+<p><bdi>Hamish Studio</bdi></p><a class="mail" href="mailto:studio.hamish@gmail.com">studio.hamish@gmail.com</a></div>
+<nav aria-label="روابط" data-label-ar="روابط" data-label-en="Links"><a data-in href="../features/"><span data-lang="ar">المزايا</span><span data-lang="en" lang="en" dir="ltr">Features</span></a><a data-in href="../support/"><span data-lang="ar">المساعدة</span><span data-lang="en" lang="en" dir="ltr">Help</span></a><a data-in href="../privacy/"><span data-lang="ar">سياسة الخصوصية</span><span data-lang="en" lang="en" dir="ltr">Privacy policy</span></a><a data-in href="../terms/"><span data-lang="ar">شروط الاستخدام</span><span data-lang="en" lang="en" dir="ltr">Terms of use</span></a><a data-in href="../delete/"><span data-lang="ar">حذف الحساب</span><span data-lang="en" lang="en" dir="ltr">Delete account</span></a><a data-in href="../licenses/"><span data-lang="ar">التراخيص</span><span data-lang="en" lang="en" dir="ltr">Licenses</span></a></nav>
+</div></footer>
+<script src="../assets/site.js" defer></script>
 </body>
 </html>

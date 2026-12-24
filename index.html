@@ -3,14 +3,140 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>special notebooks · Hamish Studio</title>
-<meta http-equiv="refresh" content="0; url=privacy/">
-<link rel="canonical" href="privacy/">
-<link rel="icon" href="logo.png">
+<title data-ar="special notebooks: دفتر مذاكرة لمحاضرات PDF" data-en="special notebooks: a study notebook for your PDF lectures">special notebooks: دفتر مذاكرة لمحاضرات PDF</title>
+<meta name="description" content="تطبيق أندرويد يحوّل محاضرات PDF إلى دفتر مذاكرة: كتابة بالقلم، وتظليل يتحول إلى ملخص، وتسجيل، وبطاقات مراجعة. An Android study notebook for PDF lectures.">
+<link rel="canonical" href="https://omarabukarsh.github.io/hamishnotes-site/">
+<link rel="alternate" hreflang="ar" href="https://omarabukarsh.github.io/hamishnotes-site/">
+<link rel="alternate" hreflang="en" href="https://omarabukarsh.github.io/hamishnotes-site/?lang=en">
+<meta property="og:title" content="special notebooks: دفتر مذاكرة لمحاضرات PDF">
+<meta property="og:description" content="تطبيق أندرويد يحوّل محاضرات PDF إلى دفتر مذاكرة: كتابة بالقلم، وتظليل يتحول إلى ملخص، وتسجيل، وبطاقات مراجعة. An Android study notebook for PDF lectures.">
+<meta property="og:image" content="https://omarabukarsh.github.io/hamishnotes-site/assets/og.png">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0B3D83">
+<link rel="icon" href="assets/icon.png">
+<link rel="apple-touch-icon" href="assets/icon.png">
+<link rel="preload" href="assets/fonts/almarai_extrabold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/almarai_regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+<script>
+(function(d,q,l,t){try{l=localStorage.getItem('lang');t=localStorage.getItem('theme')}catch(e){}
+l=(q=='en'||q=='ar')?q:(l=='en'?'en':'ar');d.lang=l;d.dir=l=='ar'?'rtl':'ltr';
+if(!t)t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';d.dataset.theme=t})(document.documentElement,new URLSearchParams(location.search).get('lang'))
+</script>
 </head>
-<body style="font-family:sans-serif;text-align:center;padding:3em 1em">
-<p><a href="privacy/">سياسة الخصوصية · Privacy Policy</a></p>
-<p><a href="terms/">شروط الاستخدام · Terms of Use</a></p>
-<p><a href="delete/">حذف الحساب · Delete account</a></p>
+<body>
+<a class="skip" href="#main"><span data-lang="ar">انتقل إلى المحتوى</span><span data-lang="en" lang="en" dir="ltr">Skip to content</span></a>
+<header class="top"><div class="wrap">
+<a class="brand" data-in href="./" dir="ltr"><img src="assets/icon.png" alt="" width="36" height="36">special notebooks</a>
+<nav class="tabs" aria-label="صفحات الموقع" data-label-ar="صفحات الموقع" data-label-en="Site pages"><a data-in href="./" aria-current="page"><span data-lang="ar">الرئيسية</span><span data-lang="en" lang="en" dir="ltr">Home</span></a><a data-in href="features/"><span data-lang="ar">المزايا</span><span data-lang="en" lang="en" dir="ltr">Features</span></a><a data-in href="support/"><span data-lang="ar">المساعدة</span><span data-lang="en" lang="en" dir="ltr">Help</span></a></nav>
+<div class="tools"><button type="button" id="theme" aria-label="تبديل المظهر الفاتح والداكن" data-label-ar="تبديل المظهر الفاتح والداكن" data-label-en="Switch light and dark"><svg class="i moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20,14.5A8,8 0,1 1,9.5 4A6.5,6.5 0,0 0,20 14.5Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><svg class="i sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg></button><button type="button" id="lang" lang="en">English</button></div>
+</div></header>
+<main id="main">
+
+<section class="hero on-blue"><div class="wrap">
+<h1><span data-lang="ar">اكتب على المحاضرة، وخُذ ملخصها</span><span data-lang="en" lang="en" dir="ltr">Write on the lecture. Keep the summary.</span></h1>
+<div><p><span data-lang="ar">تطبيق أندرويد يحوّل ملفات PDF إلى دفتر مذاكرة. اكتب بقلمك، وظلّل المهم فيُجمع في ملخص، ثم راجعه قبل الامتحان.</span><span data-lang="en" lang="en" dir="ltr">An Android app that turns your PDFs into a study notebook. Write with your pen, highlight what matters into a summary, and review it before the exam.</span></p>
+<div class="acts"><a class="btn white" href="#try"><span data-lang="ar">جرّب الدفتر هنا</span><span data-lang="en" lang="en" dir="ltr">Try the notebook here</span></a><span class="soon" data-play><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12,3a9,9 0,1 1,0 18a9,9 0,1 1,0 -18zM12,7.5V12l3,2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-lang="ar">قريبًا على Google Play</span><span data-lang="en" lang="en" dir="ltr">Coming soon to Google Play</span></span></div></div>
+</div></section>
+
+<section id="try" class="on-blue" aria-label="دفتر تجريبي" data-label-ar="دفتر تجريبي" data-label-en="Try the notebook" style="scroll-margin-top:64px">
+<div class="tbar"><div class="wrap">
+<button type="button" class="tb" data-tool-btn="pen" aria-pressed="false" aria-label="القلم" data-label-ar="القلم" data-label-en="Pen"><svg class="i" viewBox="0 0 256 256" aria-hidden="true"><path d="M227.32,73.37,182.63,28.69a16,16,0,0,0-22.63,0L36.69,152A15.86,15.86,0,0,0,32,163.31V208a16,16,0,0,0,16,16H92.69A15.86,15.86,0,0,0,104,219.31l83.67-83.66,3.48,13.9-36.8,36.79a8,8,0,0,0,11.31,11.32l40-40a8,8,0,0,0,2.11-7.6l-6.9-27.61L227.32,96A16,16,0,0,0,227.32,73.37ZM48,179.31,76.69,208H48Zm48,25.38L51.31,160,136,75.31,180.69,120Zm96-96L147.32,64l24-24L216,84.69Z" fill="currentColor"/></svg></button><button type="button" class="tb" data-tool-btn="hl" aria-pressed="true" aria-label="الهايلايتر" data-label-ar="الهايلايتر" data-label-en="Highlighter"><svg class="i" viewBox="0 0 256 256" aria-hidden="true"><path d="M253.66,106.34a8,8,0,0,0-11.32,0L192,156.69,107.31,72l50.35-50.34a8,8,0,1,0-11.32-11.32L96,60.69A16,16,0,0,0,93.18,79.5L72,100.69a16,16,0,0,0,0,22.62L76.69,128,18.34,186.34a8,8,0,0,0,3.13,13.25l72,24A7.88,7.88,0,0,0,96,224a8,8,0,0,0,5.66-2.34L136,187.31l4.69,4.69a16,16,0,0,0,22.62,0l21.19-21.18A16,16,0,0,0,203.31,168l50.35-50.34A8,8,0,0,0,253.66,106.34ZM93.84,206.85l-55-18.35L88,139.31,124.69,176ZM152,180.69,83.31,112,104,91.31,172.69,160Z" fill="currentColor"/></svg></button><button type="button" class="tb" data-tool-btn="eraser" aria-pressed="false" aria-label="الممحاة" data-label-ar="الممحاة" data-label-en="Eraser"><svg class="i" viewBox="0 0 256 256" aria-hidden="true"><path d="M225,80.4,183.6,39a24,24,0,0,0-33.94,0L31,157.66a24,24,0,0,0,0,33.94l30.06,30.06A8,8,0,0,0,66.74,224H216a8,8,0,0,0,0-16h-84.7L225,114.34A24,24,0,0,0,225,80.4ZM108.68,208H70.05L42.33,180.28a8,8,0,0,1,0-11.31L96,115.31,148.69,168Zm105-105L160,156.69,107.31,104,161,50.34a8,8,0,0,1,11.32,0l41.38,41.38a8,8,0,0,1,0,11.31Z" fill="currentColor"/></svg></button><span class="sep"></span><button type="button" class="tb" id="undo" disabled aria-label="تراجع" data-label-ar="تراجع" data-label-en="Undo"><svg class="i" viewBox="0 0 256 256" aria-hidden="true"><path d="M232,144a64.07,64.07,0,0,1-64,64H80a8,8,0,0,1,0-16h88a48,48,0,0,0,0-96H51.31l34.35,34.34a8,8,0,0,1-11.32,11.32l-48-48a8,8,0,0,1,0-11.32l48-48A8,8,0,0,1,85.66,45.66L51.31,80H168A64.07,64.07,0,0,1,232,144Z" fill="currentColor"/></svg></button>
+</div></div>
+<div class="desk"><div class="wrap">
+<div class="pbar" id="pbar"><button type="button" data-for="hl" data-hl="#FFEB3B" aria-pressed="true"><i style="--c:#FFEB3B"></i><span data-lang="ar">تعريف</span><span data-lang="en" lang="en" dir="ltr">Definition</span></button><button type="button" data-for="hl" data-hl="#69F0AE" aria-pressed="false"><i style="--c:#69F0AE"></i><span data-lang="ar">مفهوم</span><span data-lang="en" lang="en" dir="ltr">Concept</span></button><button type="button" data-for="hl" data-hl="#FF80AB" aria-pressed="false"><i style="--c:#FF80AB"></i><span data-lang="ar">ملاحظة امتحان</span><span data-lang="en" lang="en" dir="ltr">Exam note</span></button><button type="button" data-for="hl" data-hl="#FFAB40" aria-pressed="false"><i style="--c:#FFAB40"></i><span data-lang="ar">مهم</span><span data-lang="en" lang="en" dir="ltr">Important</span></button><button type="button" data-for="pen" hidden data-ink="#1565C0" aria-pressed="true"><i style="--c:#1565C0"></i><span data-lang="ar">أزرق</span><span data-lang="en" lang="en" dir="ltr">Blue</span></button><button type="button" data-for="pen" hidden data-ink="#000000" aria-pressed="false"><i style="--c:#000000"></i><span data-lang="ar">أسود</span><span data-lang="en" lang="en" dir="ltr">Black</span></button><button type="button" data-for="pen" hidden data-ink="#C62828" aria-pressed="false"><i style="--c:#C62828"></i><span data-lang="ar">أحمر</span><span data-lang="en" lang="en" dir="ltr">Red</span></button><button type="button" data-for="pen" hidden data-ink="#2E7D32" aria-pressed="false"><i style="--c:#2E7D32"></i><span data-lang="ar">أخضر</span><span data-lang="en" lang="en" dir="ltr">Green</span></button><button type="button" data-for="eraser" hidden disabled style="cursor:default"><span data-lang="ar">مرّر فوق الكتابة أو التظليل لمسحه</span><span data-lang="en" lang="en" dir="ltr">Drag over ink or highlights to erase</span></button></div>
+<div class="study">
+<article class="paper" id="paper" data-tool="hl">
+<h3><span data-lang="ar">الفصل 3: الميتوكوندريا</span><span data-lang="en" lang="en" dir="ltr">Chapter 3: Mitochondria</span></h3>
+<p class="txt" data-lang="ar"><span class="st">الميتوكوندريا عضيّة محاطة بغشاء مزدوج، توجد في معظم الخلايا حقيقية النواة.</span> <span class="st">وظيفتها الأساسية إنتاج الطاقة على شكل جزيئات ATP عبر التنفس الخلوي.</span> <span class="st">ينثني الغشاء الداخلي إلى أعراف تزيد المساحة التي تحدث عليها التفاعلات.</span> <span class="st">وللميتوكوندريا DNA خاص بها، يُورَث غالبًا من الأم.</span> <span class="st">وكلما زاد نشاط الخلية زاد عددها، كما في خلايا العضلات.</span></p>
+<p class="txt" data-lang="en" lang="en" dir="ltr"><span class="st">Mitochondria are organelles wrapped in a double membrane, found in most eukaryotic cells.</span> <span class="st">Their main job is to make energy, as ATP molecules, through cellular respiration.</span> <span class="st">The inner membrane folds into cristae, which add surface for the reactions.</span> <span class="st">Mitochondria carry their own DNA, usually inherited from the mother.</span> <span class="st">The more active a cell is, the more of them it holds, as in muscle cells.</span></p>
+<div class="fig"><svg viewBox="0 0 300 170" fill="none" aria-hidden="true"><path d="M150 12C232 12 288 42 288 86S232 160 150 160 12 130 12 86 68 12 150 12Z" stroke="#1565C0" stroke-width="3"/><path d="M36 86c0-14 8-26 20-34 8-5 14 0 14 9v38c0 12 14 12 14 0V48c0-10 5-14 14-16 9-1 12 4 12 12v58c0 12 14 12 14 0V42c0-9 5-13 13-13s13 5 13 13v64c0 12 14 12 14 0V42c0-8 4-12 12-11 9 1 13 6 13 15v54c0 12 14 12 14 0V60c0-9 7-14 15-8 13 9 22 20 22 34 0 32-46 58-114 58S36 118 36 86Z" stroke="#1565C0" stroke-width="2.4" stroke-linejoin="round" fill="#E3EDFC"/></svg><div>
+<p class="hand" data-lang="ar">الانثناءات = <button type="button" class="tape" aria-pressed="false" aria-label="شريط لاصق، انقر لكشف ما تحته"><span>أعراف</span></button></p><p class="hand" data-lang="en" lang="en" dir="ltr">folds = <button type="button" class="tape" aria-pressed="false" aria-label="Tape, tap to reveal what is under it"><span>cristae</span></button></p>
+<p class="hand" data-lang="ar">الناتج = <button type="button" class="tape" aria-pressed="false" aria-label="شريط لاصق، انقر لكشف ما تحته"><span>ATP</span></button></p><p class="hand" data-lang="en" lang="en" dir="ltr">output = <button type="button" class="tape" aria-pressed="false" aria-label="Tape, tap to reveal what is under it"><span>ATP</span></button></p>
+<p class="hand red" data-lang="ar">مهم للامتحان!</p><p class="hand red" data-lang="en" lang="en" dir="ltr">on the exam!</p>
+</div></div>
+<canvas class="ink" id="ink" aria-hidden="true"></canvas>
+</article>
+<aside class="sum" aria-label="الملخص" data-label-ar="الملخص" data-label-en="Summary">
+<header><h2><span data-lang="ar">الملخص</span><span data-lang="en" lang="en" dir="ltr">Summary</span></h2><span class="n" id="sumn">0</span></header>
+<div id="sumlist"></div>
+</aside>
+</div>
+<p class="fine"><span data-lang="ar">اسحب على الكلمات لتظليلها، أو انقر جملة كاملة. وانقر الشريط البرتقالي لتكشف ما تحته.</span><span data-lang="en" lang="en" dir="ltr">Drag across words to highlight them, or tap a whole sentence. Tap the orange tape to see what it hides.</span></p>
+</div></div>
+</section>
+<template id="ico-x"><svg class="i" viewBox="0 0 256 256" aria-hidden="true"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z" fill="currentColor"/></svg></template>
+
+<section class="sec"><div class="wrap two">
+<div class="txtcol"><h2><span data-lang="ar">انقر ما كتبته لتسمع ما قيل لحظتها</span><span data-lang="en" lang="en" dir="ltr">Tap what you wrote to hear what was said</span></h2>
+<p class="lede"><span data-lang="ar">سجّل المحاضرة وأنت تكتب. كل خط يحفظ وقت كتابته، فتعود إلى شرح الدكتور لهذا السطر وحده دون البحث في تسجيل من ساعة.</span><span data-lang="en" lang="en" dir="ltr">Record the lecture while you write. Every stroke remembers its moment, so you can return to the explanation of that one line without scrubbing through an hour of audio.</span></p></div>
+<div><div class="rec" id="rec">
+<button type="button" class="ln" data-t="194"><span class=hand data-lang="ar">الخلية = وحدة الحياة</span><span class=hand data-lang="en" lang="en" dir="ltr">cell = unit of life</span><time dir="ltr">03:14</time></button><button type="button" class="ln" data-t="754"><span class=hand data-lang="ar">الغشاء الداخلي ينثني</span><span class=hand data-lang="en" lang="en" dir="ltr">inner membrane folds</span><time dir="ltr">12:34</time></button><button type="button" class="ln" data-t="1386"><span class=hand data-lang="ar">دورة كريبس في الحشوة</span><span class=hand data-lang="en" lang="en" dir="ltr">Krebs cycle: in the matrix</span><time dir="ltr">23:06</time></button><button type="button" class="ln" data-t="2242"><span class=hand data-lang="ar">سؤال متوقع: كم ATP؟</span><span class=hand data-lang="en" lang="en" dir="ltr">likely question: how much ATP?</span><time dir="ltr">37:22</time></button>
+<div style="height:26px"></div>
+<div class="player on-blue"><button type="button" class="pp" aria-pressed="false" aria-label="تشغيل أو إيقاف" data-label-ar="تشغيل أو إيقاف" data-label-en="Play or pause"><svg class="i pl" viewBox="0 0 256 256" aria-hidden="true"><path d="M232.4,114.49,88.32,26.35a16,16,0,0,0-16.2-.3A15.86,15.86,0,0,0,64,39.87V216.13A15.94,15.94,0,0,0,80,232a16.07,16.07,0,0,0,8.36-2.35L232.4,141.51a15.81,15.81,0,0,0,0-27ZM80,215.94V40l143.83,88Z" fill="currentColor"/></svg><svg class="i pa" viewBox="0 0 256 256" aria-hidden="true"><path d="M200,32H160a16,16,0,0,0-16,16V208a16,16,0,0,0,16,16h40a16,16,0,0,0,16-16V48A16,16,0,0,0,200,32Zm0,176H160V48h40ZM96,32H56A16,16,0,0,0,40,48V208a16,16,0,0,0,16,16H96a16,16,0,0,0,16-16V48A16,16,0,0,0,96,32Zm0,176H56V48H96Z" fill="currentColor"/></svg></button><div class="wave" aria-hidden="true"></div><time>12:34</time></div>
+</div><p class="fine"><span data-lang="ar">معاينة بلا صوت. انقر أي سطر.</span><span data-lang="en" lang="en" dir="ltr">Silent preview. Tap any line.</span></p></div>
+</div></section>
+
+<section class="sec cards"><div class="wrap two flip">
+<div><button type="button" class="flipc" id="flip"><span class="front"><b id="q"></b><small><span data-lang="ar">انقر لرؤية الجواب</span><span data-lang="en" lang="en" dir="ltr">Tap to see the answer</span></small></span><span class="back"><b id="a"></b><small id="cardn" dir="ltr"></small></span></button>
+<div class="grades" id="grades"><button type="button" class="g1"><span data-lang="ar">صعب</span><span data-lang="en" lang="en" dir="ltr">Hard</span></button><button type="button" class="g2"><span data-lang="ar">جيد</span><span data-lang="en" lang="en" dir="ltr">Good</span></button><button type="button" class="g3"><span data-lang="ar">سهل</span><span data-lang="en" lang="en" dir="ltr">Easy</span></button></div></div>
+<div class="txtcol"><h2><span data-lang="ar">الصعب يعود إليك أولًا</span><span data-lang="en" lang="en" dir="ltr">The hard ones come back first</span></h2>
+<p class="lede"><span data-lang="ar">حوّل أي سطر من الملخص إلى بطاقة، ثم قيّم إجابتك. ما صعُب عليك يعود قريبًا، وما أتقنته يبتعد. وتستورد بطاقاتك أيضًا من ملف نصي أو من Anki.</span><span data-lang="en" lang="en" dir="ltr">Turn any line of your summary into a card, then grade your answer. What was hard returns soon; what you know waits longer. You can also import cards from a text file or Anki.</span></p></div>
+</div></section>
+
+<section class="sec time on-blue"><div class="wrap">
+<h2><span data-lang="ar">وقت مذاكرتك أمامك دائمًا</span><span data-lang="en" lang="en" dir="ltr">Your study time, always in view</span></h2>
+<p class="lede"><span data-lang="ar">مؤقت دراسة وراحة يبقى ظاهرًا خارج التطبيق، وأدوات للشاشة الرئيسية تعرض هدف اليوم وأيامك المتتالية وأقرب امتحان.</span><span data-lang="en" lang="en" dir="ltr">A study and break timer that stays visible outside the app, and home screen widgets for today’s goal, your streak and your next exam.</span></p>
+<div class="wall">
+<div class="wg w-timer" id="timer"><div class="ring"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="t0" cx="50" cy="50" r="45"/><circle class="t1" cx="50" cy="50" r="45"/></svg><div><p class="sm"><span data-lang="ar">دراسة، 2 من 4</span><span data-lang="en" lang="en" dir="ltr">Study, 2 of 4</span></p><b dir="ltr">18:42</b></div></div><button type="button">متابعة</button></div>
+<div class="wg w-heat"><div class="rowb"><b><span data-lang="ar">12 يومًا متتاليًا</span><span data-lang="en" lang="en" dir="ltr">12-day streak</span></b><span class="sm"><span data-lang="ar">6س 10د هذا الأسبوع</span><span data-lang="en" lang="en" dir="ltr">6h 10m this week</span></span></div><div class="heat" id="heat" aria-hidden="true"></div></div>
+<div class="wg w-exam"><p class="sm"><span data-lang="ar">امتحان قريب</span><span data-lang="en" lang="en" dir="ltr">Next exam</span></p><p style="font-weight:800;font-size:22px"><span data-lang="ar">الأحياء</span><span data-lang="en" lang="en" dir="ltr">Biology</span></p><b>5</b><p class="sm"><span data-lang="ar">أيام</span><span data-lang="en" lang="en" dir="ltr">days left</span></p></div>
+<div class="wg w-sub"><b><span data-lang="ar">المواد هذا الشهر</span><span data-lang="en" lang="en" dir="ltr">Subjects this month</span></b><div class="bars"><span><span data-lang="ar">أحياء</span><span data-lang="en" lang="en" dir="ltr">Biology</span></span><i style="--c:#4D8EF5;--v:100%"></i><span><span data-lang="ar">8س</span><span data-lang="en" lang="en" dir="ltr">8h</span></span><span><span data-lang="ar">كيمياء</span><span data-lang="en" lang="en" dir="ltr">Chemistry</span></span><i style="--c:#2FA36B;--v:66%"></i><span><span data-lang="ar">5س 20د</span><span data-lang="en" lang="en" dir="ltr">5h 20m</span></span><span><span data-lang="ar">فيزياء</span><span data-lang="en" lang="en" dir="ltr">Physics</span></span><i style="--c:#9370E0;--v:46%"></i><span><span data-lang="ar">3س 40د</span><span data-lang="en" lang="en" dir="ltr">3h 40m</span></span><span><span data-lang="ar">أدوية</span><span data-lang="en" lang="en" dir="ltr">Pharmacology</span></span><i style="--c:#E05A4E;--v:23%"></i><span><span data-lang="ar">1س 50د</span><span data-lang="en" lang="en" dir="ltr">1h 50m</span></span></div></div>
+</div></div></section>
+
+<section class="sec"><div class="wrap">
+<h2><span data-lang="ar">لكل مادة دفترها</span><span data-lang="en" lang="en" dir="ltr">A notebook for every subject</span></h2>
+<p class="lede"><span data-lang="ar">15 تصميم غلاف و16 لونًا، أو صورة من عندك. جرّب ثمانية منها هنا.</span><span data-lang="en" lang="en" dir="ltr">15 cover designs and 16 colors, or a photo of your own. Try eight of them here.</span></p>
+<div class="cov"><div class="big" id="cover"></div><div>
+<label for="covname"><span data-lang="ar">اسم الدفتر</span><span data-lang="en" lang="en" dir="ltr">Notebook name</span></label><input id="covname" type="text" maxlength="18" autocomplete="off">
+<div class="g"><span class="lab"><span data-lang="ar">التصميم</span><span data-lang="en" lang="en" dir="ltr">Design</span></span><div class="shelf" id="shelf"></div></div>
+<div class="g"><span class="lab"><span data-lang="ar">اللون</span><span data-lang="en" lang="en" dir="ltr">Color</span></span><div class="sw" id="sw"></div></div>
+</div></div></div></section>
+
+<section class="sec" style="padding-top:0"><div class="wrap">
+<h2><span data-lang="ar">وكل ما تحتاجه الصفحة</span><span data-lang="en" lang="en" dir="ltr">And everything else a page needs</span></h2>
+<div class="list">
+<div><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3,5h18v14h-18zM12,5v14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="butt" stroke-linejoin="round"/></svg><h3><span data-lang="ar">مستندان جنبًا إلى جنب</span><span data-lang="en" lang="en" dir="ltr">Two documents side by side</span></h3><p><span data-lang="ar">الكتاب في جهة وملاحظاتك في الأخرى، بفاصل تسحبه.</span><span data-lang="en" lang="en" dir="ltr">The book on one side, your notes on the other, with a divider you drag.</span></p></div>
+<div><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3,8c2,-3 4,3 6,0s4,3 6,0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M4,14h12M10,14v7M17,17l3,3l-3,3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><h3><span data-lang="ar">كتابتك إلى نص</span><span data-lang="en" lang="en" dir="ltr">Handwriting to text</span></h3><p><span data-lang="ar">حدّد ما كتبته بيدك وحوّله إلى نص مكتوب، بالعربية والإنجليزية.</span><span data-lang="en" lang="en" dir="ltr">Select what you wrote by hand and turn it into typed text, in Arabic and English.</span></p></div>
+<div><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3,5h9M7.5,3v2M5,5c0.8,3.5 3.2,6 6,7.5M10,5c-0.8,3.5 -3.2,6 -6,7.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M12,21l4.5,-10l4.5,10M13.6,17.5h5.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><h3><span data-lang="ar">ترجمة دون إنترنت</span><span data-lang="en" lang="en" dir="ltr">Offline translation</span></h3><p><span data-lang="ar">بين العربية والإنجليزية، بعد تنزيل حزمة اللغة مرة واحدة.</span><span data-lang="en" lang="en" dir="ltr">Between Arabic and English, after downloading the language pack once.</span></p></div>
+<div><svg class="i" viewBox="0 0 256 256" aria-hidden="true"><path d="M200,152a31.84,31.84,0,0,0-19.53,6.68l-23.11-18A31.65,31.65,0,0,0,160,128c0-.74,0-1.48-.08-2.21l13.23-4.41A32,32,0,1,0,168,104c0,.74,0,1.48.08,2.21l-13.23,4.41A32,32,0,0,0,128,96a32.59,32.59,0,0,0-5.27.44L115.89,81A32,32,0,1,0,96,88a32.59,32.59,0,0,0,5.27-.44l6.84,15.4a31.92,31.92,0,0,0-8.57,39.64L73.83,165.44a32.06,32.06,0,1,0,10.63,12l25.71-22.84a31.91,31.91,0,0,0,37.36-1.24l23.11,18A31.65,31.65,0,0,0,168,184a32,32,0,1,0,32-32Zm0-64a16,16,0,1,1-16,16A16,16,0,0,1,200,88ZM80,56A16,16,0,1,1,96,72,16,16,0,0,1,80,56ZM56,208a16,16,0,1,1,16-16A16,16,0,0,1,56,208Zm56-80a16,16,0,1,1,16,16A16,16,0,0,1,112,128Zm88,72a16,16,0,1,1,16-16A16,16,0,0,1,200,200Z" fill="currentColor"/></svg><h3><span data-lang="ar">خرائط ذهنية</span><span data-lang="en" lang="en" dir="ltr">Mind maps</span></h3><p><span data-lang="ar">رتّب نصوص ملخصك فروعًا، وأضف الخريطة صفحةً في المستند.</span><span data-lang="en" lang="en" dir="ltr">Arrange your summary into branches and add the map to the document as a page.</span></p></div>
+<div><svg class="i" viewBox="0 0 256 256" aria-hidden="true"><path d="M71.59,61.47a8,8,0,0,0-15.18,0l-40,120A8,8,0,0,0,24,192h80a8,8,0,0,0,7.59-10.53ZM35.1,176,64,89.3,92.9,176ZM208,76a52,52,0,1,0-52,52A52.06,52.06,0,0,0,208,76Zm-88,0a36,36,0,1,1,36,36A36,36,0,0,1,120,76Zm104,68H136a8,8,0,0,0-8,8v56a8,8,0,0,0,8,8h88a8,8,0,0,0,8-8V152A8,8,0,0,0,224,144Zm-8,56H144V160h72Z" fill="currentColor"/></svg><h3><span data-lang="ar">أشكال وأسهم</span><span data-lang="en" lang="en" dir="ltr">Shapes and arrows</span></h3><p><span data-lang="ar">ارسم وأبقِ القلم لحظة، فيصبح الرسم شكلًا مرتبًا.</span><span data-lang="en" lang="en" dir="ltr">Draw, hold the pen for a moment, and the sketch becomes a clean shape.</span></p></div>
+<div><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5,10.5h14v9.5h-14z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M8,10.5v-3a4,4 0,0 1,8 0v3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M12,14.5v2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="miter"/></svg><h3><span data-lang="ar">قفل المستندات</span><span data-lang="en" lang="en" dir="ltr">Document lock</span></h3><p><span data-lang="ar">بالرمز أو البصمة، لكل مستند وحده.</span><span data-lang="en" lang="en" dir="ltr">With a PIN or fingerprint, one document at a time.</span></p></div>
+</div>
+<p class="more"><a class="btn line" data-in href="features/"><span data-lang="ar">شاهد كل المزايا</span><span data-lang="en" lang="en" dir="ltr">See all features</span></a></p>
+</div></section>
+
+<section class="sec own"><div class="wrap two">
+<div><h2><span data-lang="ar">ملفاتك تبقى على جهازك</span><span data-lang="en" lang="en" dir="ltr">Your files stay on your device</span></h2><p class="lede"><span data-lang="ar">لا نرفع ملفاتك ولا نطّلع عليها.</span><span data-lang="en" lang="en" dir="ltr">We never upload your files or see them.</span> <a data-in href="privacy/"><span data-lang="ar">اقرأ سياسة الخصوصية</span><span data-lang="en" lang="en" dir="ltr">Read the privacy policy</span></a></p></div>
+<ul>
+<li><span data-lang="ar">يعمل دون إنترنت <small>قراءة النص والترجمة والتحويل تتم على الجهاز.</small></span><span data-lang="en" lang="en" dir="ltr">Works offline <small>Text reading, translation and conversion run on the device.</small></span></li>
+<li><span data-lang="ar">تبدأ دون حساب <small>تسجيل الدخول اختياري.</small></span><span data-lang="en" lang="en" dir="ltr">Start without an account <small>Signing in is optional.</small></span></li>
+<li><span data-lang="ar">بلا إعلانات <small>ولا بيع للبيانات ولا تتبّع.</small></span><span data-lang="en" lang="en" dir="ltr">No ads <small>No selling of data and no tracking.</small></span></li>
+</ul></div></section>
+
+<section class="sec launch on-blue"><div class="wrap">
+<h2><span data-lang="ar">كل المزايا مجانية عند الإطلاق</span><span data-lang="en" lang="en" dir="ltr">Every feature is free at launch</span></h2>
+<div><p><span data-lang="ar">وأول 1000 حساب يسجّل الدخول بحساب Google قبل أن نبدأ تقديم Premium يحصل عليه دون مقابل.</span><span data-lang="en" lang="en" dir="ltr">And the first 1,000 accounts that sign in with Google before we start offering Premium get it at no charge.</span> <a data-in href="terms/"><span data-lang="ar">تفاصيل الهدية في الشروط</span><span data-lang="en" lang="en" dir="ltr">Gift details are in the terms</span></a></p>
+<div style="margin-top:18px"><span class="soon" data-play><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12,3a9,9 0,1 1,0 18a9,9 0,1 1,0 -18zM12,7.5V12l3,2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-lang="ar">قريبًا على Google Play</span><span data-lang="en" lang="en" dir="ltr">Coming soon to Google Play</span></span></div></div>
+</div></section>
+
+</main>
+<footer class="foot"><div class="wrap">
+<div><a class="brand" data-in href="./" dir="ltr"><img src="assets/icon.png" alt="" width="36" height="36">special notebooks</a>
+<p><bdi>Hamish Studio</bdi></p><a class="mail" href="mailto:studio.hamish@gmail.com">studio.hamish@gmail.com</a></div>
+<nav aria-label="روابط" data-label-ar="روابط" data-label-en="Links"><a data-in href="features/"><span data-lang="ar">المزايا</span><span data-lang="en" lang="en" dir="ltr">Features</span></a><a data-in href="support/"><span data-lang="ar">المساعدة</span><span data-lang="en" lang="en" dir="ltr">Help</span></a><a data-in href="privacy/"><span data-lang="ar">سياسة الخصوصية</span><span data-lang="en" lang="en" dir="ltr">Privacy policy</span></a><a data-in href="terms/"><span data-lang="ar">شروط الاستخدام</span><span data-lang="en" lang="en" dir="ltr">Terms of use</span></a><a data-in href="delete/"><span data-lang="ar">حذف الحساب</span><span data-lang="en" lang="en" dir="ltr">Delete account</span></a><a data-in href="licenses/"><span data-lang="ar">التراخيص</span><span data-lang="en" lang="en" dir="ltr">Licenses</span></a></nav>
+</div></footer>
+<script src="assets/site.js" defer></script>
 </body>
 </html>
