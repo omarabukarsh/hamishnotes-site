@@ -19,7 +19,10 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)');
 function applyLang(l) {
   root.lang = l;
   root.dir = l === 'ar' ? 'rtl' : 'ltr';
-  $('#lang').textContent = l === 'ar' ? 'English' : 'العربية';
+  const other = l === 'ar' ? ['English', 'EN'] : ['العربية', 'ع'];
+  $('#lang .full').textContent = other[0];
+  $('#lang .short').textContent = other[1];
+  $('#lang').setAttribute('aria-label', other[0]);
   $('#lang').lang = l === 'ar' ? 'en' : 'ar';
   const t = $('title');
   if (t.dataset[l]) document.title = t.dataset[l];
@@ -118,7 +121,6 @@ if (paper) {
   function paintSummary() {
     const box = $('#sumlist'), c = cur();
     box.replaceChildren();
-    $('#sumn').textContent = c.marks.length;
     if (!c.marks.length) {
       const p = document.createElement('p');
       p.className = 'empty';
