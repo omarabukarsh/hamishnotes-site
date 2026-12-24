@@ -15,6 +15,14 @@ const isEn = () => root.lang === 'en';
 const T = (ar, en) => (isEn() ? en : ar);
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
 
+/* تبديل ناعم للصفحة كلها، وفوري حيث لا يدعمه المتصفح أو أوقف الزائر الحركة */
+function smooth(change, fade) {
+  if (!document.startViewTransition || calm.matches) return change();
+  root.classList.toggle('fade', !!fade);
+  const t = document.startViewTransition(change);
+  t.ready.catch(() => {}); t.finished.catch(() => {}).then(() => root.classList.remove('fade'));
+}
+
 /* ---------- اللغة ---------- */
 function applyLang(l) {
   root.lang = l;
@@ -38,13 +46,13 @@ $('#lang').addEventListener('click', () => {
   const u = new URL(location.href);
   u.searchParams.set('lang', l);
   history.replaceState(null, '', u);
-  applyLang(l);
+  smooth(() => applyLang(l));
 });
 
 /* ---------- المظهر ---------- */
 $('#theme').addEventListener('click', () => {
   const t = root.dataset.theme === 'dark' ? 'light' : 'dark';
-  root.dataset.theme = t;
+  smooth(() => { root.dataset.theme = t; }, true);
   store.set('theme', t);
 });
 
@@ -435,20 +443,30 @@ if (big) {
   }
   let color = COLORS[0], kind = 'flat';
   const sw = $('#sw'), shelf = $('#shelf');
-  const paint = () => {
-    big.innerHTML = cover(kind, color, T('جغرافيا', 'Geography'));
+  // يذوب الرسم القديم فوق الجديد في مكانه
+  const swap = (el, html, soft) => {
+    const old = el.querySelector('svg:not(.ghost)');
+    el.innerHTML = html;
+    if (!soft || !old || calm.matches) return;
+    old.classList.add('ghost');
+    el.append(old);
+    old.animate({ opacity: [1, 0] }, { duration: 280, easing: 'ease' }).onfinish = () => old.remove();
+  };
+  const paint = soft => {
+    swap(big, cover(kind, color, T('جغرافيا', 'Geography')), soft);
     $$('button', sw).forEach(b => b.setAttribute('aria-pressed', b.dataset.c === color));
     $$('button', shelf).forEach(b => {
-      b.innerHTML = cover(b.dataset.k, color, '');
+      if (b.dataset.shown !== color) swap(b, cover(b.dataset.k, color, ''), soft);
+      b.dataset.shown = color;
       b.setAttribute('aria-pressed', b.dataset.k === kind);
       const nm = NAMES.find(x => x[2] === b.dataset.k)[isEn() ? 1 : 0];
       b.setAttribute('aria-label', nm); b.title = nm;
     });
     $$('button', sw).forEach((b, i) => b.setAttribute('aria-label', T('لون ', 'Color ') + (i + 1)));
   };
-  COLORS.forEach(c => { const b = document.createElement('button'); b.type = 'button'; b.dataset.c = c; b.style.setProperty('--c', c); b.onclick = () => { color = c; paint(); }; sw.append(b); });
-  NAMES.forEach(x => { const b = document.createElement('button'); b.type = 'button'; b.dataset.k = x[2]; b.onclick = () => { kind = x[2]; paint(); }; shelf.append(b); });
-  document.addEventListener('langchange', paint);
+  COLORS.forEach(c => { const b = document.createElement('button'); b.type = 'button'; b.dataset.c = c; b.style.setProperty('--c', c); b.onclick = () => { if (color !== c) { color = c; paint(true); } }; sw.append(b); });
+  NAMES.forEach(x => { const b = document.createElement('button'); b.type = 'button'; b.dataset.k = x[2]; b.onclick = () => { if (kind !== x[2]) { kind = x[2]; paint(true); } }; shelf.append(b); });
+  document.addEventListener('langchange', () => paint());
   paint();
 }
 
@@ -459,6 +477,75 @@ if (spy.length) {
     if (e.isIntersecting) spy.forEach(a => (a.hash === '#' + e.target.id ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
   }), { rootMargin: '-15% 0px -75% 0px' });
   $$('.doc section[id]').forEach(s => io.observe(s));
+}
+
+/* ---------- الشريط العلوي: يختفي عند النزول ويعود عند الصعود ---------- */
+const bar = $('.top');
+{
+  let last = scrollY, turn = last, queued = false, keys = false;
+  const update = () => {
+    queued = false;
+    const y = Math.max(0, Math.min(scrollY, root.scrollHeight - innerHeight)); // دون ارتداد الحافة في Safari
+    const blue = $('.hero,.page');
+    bar.classList.toggle('off', !!blue && blue.getBoundingClientRect().bottom < bar.offsetHeight + 44);
+    if ((y > last) !== (last > turn)) turn = last;
+    last = y;
+    if (y < 160 || keys || turn - y > 24) bar.classList.remove('up');
+    else if (y - turn > 24) bar.classList.add('up');
+  };
+  addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(update); } }, { passive: true });
+  addEventListener('resize', update);
+  // مع لوحة المفاتيح يبقى ظاهرًا
+  addEventListener('keydown', e => { if (e.key === 'Tab') { keys = true; bar.classList.remove('up'); } });
+  for (const t of ['pointerdown', 'wheel', 'touchstart']) addEventListener(t, () => { keys = false; }, { passive: true });
+  update();
+}
+
+/* ---------- الأسئلة و«عرض الكل»: فتح وإغلاق بارتفاع متدرج ---------- */
+document.addEventListener('click', e => {
+  const box = e.target.closest('summary')?.parentElement;
+  if (!box || calm.matches || !box.animate) return;
+  e.preventDefault();
+  const from = box.offsetHeight, opening = !box.open || box.classList.contains('closing');
+  box.getAnimations().forEach(a => a.cancel());
+  box.open = !opening;
+  box.open = opening;
+  const to = box.offsetHeight;
+  box.open = true;
+  box.classList.toggle('closing', !opening);
+  box.style.overflow = 'clip';
+  box.animate({ height: [from + 'px', to + 'px'] }, { duration: Math.min(420, 240 + Math.abs(to - from) / 3), easing: 'cubic-bezier(.2,.7,.2,1)' }).onfinish = () => {
+    box.open = opening;
+    box.style.overflow = '';
+    box.classList.remove('closing');
+  };
+});
+
+/* ---------- الأقسام: ترتفع قليلًا إلى مكانها عند الوصول إليها، ونصها ظاهر دائمًا ---------- */
+function rise() {
+  if (calm.matches) return;
+  const list = $$('.sec .head,.sec .row>div,.stage.wide,.sec .list,.own ul,.launch .wrap,.group .row>div,.papers,.steps,.faq').filter(e => e.getBoundingClientRect().top > innerHeight);
+  const go = (e, soft) => {
+    if (!e.classList.contains('rise')) return;
+    if (soft) { e.classList.add('rising'); setTimeout(() => e.classList.remove('rising'), 800); }
+    e.classList.remove('rise');
+    io.unobserve(e);
+  };
+  const io = new IntersectionObserver(es => es.forEach(x => {
+    if (!x.isIntersecting) return;
+    list.slice(0, list.indexOf(x.target)).forEach(e => go(e, e.getBoundingClientRect().bottom > 0));
+    go(x.target, true);
+  }));
+  list.forEach(e => { e.classList.add('rise'); io.observe(e); });
+}
+rise();
+
+/* تجهيز الصفحة التالية عند الاقتراب من رابطها، فينتقل التبويب فورًا */
+if (HTMLScriptElement.supports?.('speculationrules')) {
+  const r = document.createElement('script');
+  r.type = 'speculationrules';
+  r.textContent = JSON.stringify({ prefetch: [{ where: { selector_matches: 'a[data-in]' }, eagerness: 'moderate' }] });
+  document.head.append(r);
 }
 
 applyLang(isEn() ? 'en' : 'ar');
