@@ -91,9 +91,15 @@ if (paper) {
 
   function paintMarks(extra) {
     const W = words[root.lang];
-    W.forEach(w => { w.el.classList.remove('m'); });
+    W.forEach(w => { w.el.classList.remove('m', 's', 'e'); });
     const all = extra ? [...cur().marks, extra] : cur().marks;
     all.forEach(m => { for (let i = m.a; i <= m.b; i++) { W[i].el.classList.add('m'); W[i].el.style.setProperty('--m', m.color + 'B3'); } });
+    // طرفا كل تظليل مستديران، وكذلك أول كل سطر وآخره
+    const top = W.map(w => w.el.offsetTop);
+    all.forEach(m => { for (let i = m.a; i <= m.b; i++) {
+      W[i].el.classList.toggle('s', i === m.a || top[i] !== top[i - 1]);
+      W[i].el.classList.toggle('e', i === m.b || top[i] !== top[i + 1]);
+    } });
     new Set(W.map(w => w.stEl)).forEach(st => {
       const idx = W.map((w, i) => [w, i]).filter(([w]) => w.stEl === st).map(([, i]) => i);
       st.setAttribute('aria-pressed', all.some(m => m.a <= idx[idx.length - 1] && m.b >= idx[0]));
@@ -298,7 +304,8 @@ if (paper) {
     tick();
   }
   document.addEventListener('langchange', render);
-  new ResizeObserver(paintInk).observe(paper);
+  new ResizeObserver(() => { paintMarks(); paintInk(); }).observe(paper);
+  document.fonts?.ready.then(() => paintMarks());
   new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { o.disconnect(); setTimeout(() => { if (!touched) intro(); }, 700); } }, { threshold: .15 }).observe(paper);
 }
 
@@ -387,7 +394,7 @@ if (timer) {
   }
 }
 
-/* ---------- الأغلفة: نفس الرسم والمقاسات في التطبيق (Covers.kt) ---------- */
+/* ---------- الأغلفة: رسم التطبيق (Covers.kt)، وزوايا الغلاف المسطّح أكثر استدارة ---------- */
 const big = $('#cover');
 if (big) {
   const COLORS = ['#1265DB', '#24406E', '#33373F', '#2F5D50', '#5E7D63', '#2F7A7A', '#7A2E3B', '#6B4A7A', '#C8664A', '#E8806C', '#D9A53A', '#C9B48E', '#FBBF2E', '#E8523A', '#2D5B8C', '#353535'];
@@ -399,7 +406,7 @@ if (big) {
   let n = 0;
   function cover(kind, c, title) {
     const id = 'c' + n++, flat = ['flat', 'label', 'band', 'ribbon'].includes(kind);
-    const H = flat ? 214 : 206, f = flat ? face(164, 214, 3, 11) : face(164, 206, 7, 22);
+    const H = flat ? 214 : 206, f = flat ? face(164, 214, 8, 14) : face(164, 206, 7, 22);
     let s = `<svg viewBox="0 0 168 218" aria-hidden="true"><defs><clipPath id="${id}"><path d="${f}"/></clipPath>
 <linearGradient id="${id}g" x2="1" y2="1"><stop stop-color="#fff" stop-opacity=".22"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-opacity=".16"/></linearGradient>
 <linearGradient id="${id}s"><stop stop-opacity=".1"/><stop offset=".7" stop-color="#fff" stop-opacity=".1"/><stop offset="1" stop-opacity=".28"/></linearGradient></defs>`;
