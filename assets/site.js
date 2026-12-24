@@ -339,9 +339,9 @@ if (rec) {
 const flip = $('#flip');
 if (flip) {
   const deck = [
-    [['ما وظيفة الميتوكوندريا؟', 'إنتاج الطاقة (ATP) بالتنفس الخلوي'], ['What does the mitochondrion do?', 'Makes energy (ATP) through cellular respiration']],
-    [['ما فائدة الأعراف؟', 'تزيد مساحة الغشاء الداخلي'], ['What are the cristae for?', 'They add surface to the inner membrane']],
-    [['ممّن يُورَث DNA الميتوكوندريا غالبًا؟', 'من الأم'], ['Who is mitochondrial DNA usually inherited from?', 'The mother']]
+    [['ما الذي يحرّك دورة الماء؟', 'حرارة الشمس'], ['What drives the water cycle?', 'Heat from the sun']],
+    [['كيف تتكوّن الغيوم؟', 'يبرد بخار الماء ويتكاثف قطرات صغيرة'], ['How do clouds form?', 'Water vapor cools and condenses into tiny droplets']],
+    [['أين يذهب ماء المطر؟', 'إلى الأنهار والبحار، وجزء منه إلى باطن الأرض'], ['Where does rainwater go?', 'To rivers and the sea, and some of it underground']]
   ];
   let k = 0;
   const grades = $('#grades'), q = $('#q'), a = $('#a');
@@ -441,7 +441,7 @@ if (big) {
   };
   COLORS.forEach(c => { const b = document.createElement('button'); b.type = 'button'; b.dataset.c = c; b.style.setProperty('--c', c); b.onclick = () => { color = c; paint(); }; sw.append(b); });
   NAMES.forEach(x => { const b = document.createElement('button'); b.type = 'button'; b.dataset.k = x[2]; b.onclick = () => { kind = x[2]; paint(); }; shelf.append(b); });
-  const name = () => { if (!typed) input.value = T('أحياء', 'Biology'); paint(); };
+  const name = () => { if (!typed) input.value = T('جغرافيا', 'Geography'); paint(); };
   input.addEventListener('input', () => { typed = true; paint(); });
   document.addEventListener('langchange', name);
   name();
