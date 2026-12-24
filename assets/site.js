@@ -19,17 +19,15 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)');
 function applyLang(l) {
   root.lang = l;
   root.dir = l === 'ar' ? 'rtl' : 'ltr';
-  const other = l === 'ar' ? ['English', 'EN'] : ['العربية', 'ع'];
-  $('#lang .full').textContent = other[0];
-  $('#lang .short').textContent = other[1];
-  $('#lang').setAttribute('aria-label', other[0]);
+  $('#lang').setAttribute('aria-label', l === 'ar' ? 'English' : 'العربية');
   $('#lang').lang = l === 'ar' ? 'en' : 'ar';
   const t = $('title');
   if (t.dataset[l]) document.title = t.dataset[l];
   $$('[data-label-ar]').forEach(e => e.setAttribute('aria-label', l === 'ar' ? e.dataset.labelAr : e.dataset.labelEn));
+  const fixed = new URLSearchParams(location.search).has('lang'); // لغة محددة في العنوان: تبقى مع التنقل
   $$('a[data-in]').forEach(a => {
     const u = new URL(a.getAttribute('href'), location.href);
-    if (l === 'en') u.searchParams.set('lang', 'en'); else u.searchParams.delete('lang');
+    if (fixed) u.searchParams.set('lang', l); else u.searchParams.delete('lang');
     a.href = u.href;
   });
   document.dispatchEvent(new Event('langchange'));
@@ -38,7 +36,7 @@ $('#lang').addEventListener('click', () => {
   const l = isEn() ? 'ar' : 'en';
   store.set('lang', l);
   const u = new URL(location.href);
-  if (l === 'en') u.searchParams.set('lang', 'en'); else u.searchParams.delete('lang');
+  u.searchParams.set('lang', l);
   history.replaceState(null, '', u);
   applyLang(l);
 });
