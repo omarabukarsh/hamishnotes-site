@@ -368,7 +368,7 @@ if (flip) {
   turn(false); fill();
 }
 
-/* ---------- المؤقت وخريطة الأيام ---------- */
+/* ---------- المؤقت ---------- */
 const timer = $('#timer');
 if (timer) {
   const full = 25 * 60, C = 2 * Math.PI * 45, arc = $('.t1', timer), btn = $('button', timer);
@@ -384,20 +384,12 @@ if (timer) {
     show();
   });
   document.addEventListener('langchange', show); show();
-  const heat = $('#heat');
-  let seed = 7;
-  for (let i = 0; i < 182; i++) {
-    seed = (seed * 16807) % 2147483647;
-    const v = seed / 2147483647, c = document.createElement('i');
-    c.style.setProperty('--h', v < .24 ? 'color-mix(in srgb,var(--accent) 10%,transparent)' : `color-mix(in srgb,var(--accent) ${[28, 50, 75, 100][Math.floor((v - .24) / .19)]}%,transparent)`);
-    heat.append(c);
-  }
 }
 
 /* ---------- الأغلفة: نفس الرسم والمقاسات في التطبيق (Covers.kt) ---------- */
 const big = $('#cover');
 if (big) {
-  const COLORS = ['#1265DB', '#24406E', '#33373F', '#2F5D50', '#5E7D63', '#2F7A7A', '#7A2E3B', '#6B4A7A', '#C8664A', '#E8806C', '#D9A53A', '#C9B48E', '#FBBF2E', '#E8523A', '#2D5B8C', '#353535'];
+  const COLORS = ['#1265DB', '#2F7A7A', '#2F5D50', '#6B4A7A', '#7A2E3B', '#C8664A', '#D9A53A', '#33373F'];
   const NAMES = [['مسطّح', 'Flat', 'flat'], ['بملصق', 'Label', 'label'], ['بشريط مطاطي', 'Elastic band', 'band'], ['بفاصل', 'Bookmark', 'ribbon'], ['كلاسيكي', 'Classic', 'classic'], ['إطار', 'Frame', 'frame'], ['مخيط', 'Stitched', 'stitch'], ['قماشي', 'Cloth', 'cloth']];
   const dk = (h, f) => '#' + [1, 3, 5].map(i => Math.round(parseInt(h.substr(i, 2), 16) * f).toString(16).padStart(2, '0')).join('');
   const lum = h => [1, 3, 5].reduce((s, i, k) => { const v = parseInt(h.substr(i, 2), 16) / 255; return s + (v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4) * [.2126, .7152, .0722][k]; }, 0);
@@ -433,10 +425,10 @@ if (big) {
     }
     return s + `<path d="${f}" fill="none" stroke="#000" stroke-opacity=".12"/></svg>`;
   }
-  let color = COLORS[0], kind = 'flat', typed = false;
-  const input = $('#covname'), sw = $('#sw'), shelf = $('#shelf');
+  let color = COLORS[0], kind = 'flat';
+  const sw = $('#sw'), shelf = $('#shelf');
   const paint = () => {
-    big.innerHTML = cover(kind, color, input.value.trim());
+    big.innerHTML = cover(kind, color, T('جغرافيا', 'Geography'));
     $$('button', sw).forEach(b => b.setAttribute('aria-pressed', b.dataset.c === color));
     $$('button', shelf).forEach(b => {
       b.innerHTML = cover(b.dataset.k, color, '');
@@ -448,10 +440,8 @@ if (big) {
   };
   COLORS.forEach(c => { const b = document.createElement('button'); b.type = 'button'; b.dataset.c = c; b.style.setProperty('--c', c); b.onclick = () => { color = c; paint(); }; sw.append(b); });
   NAMES.forEach(x => { const b = document.createElement('button'); b.type = 'button'; b.dataset.k = x[2]; b.onclick = () => { kind = x[2]; paint(); }; shelf.append(b); });
-  const name = () => { if (!typed) input.value = T('جغرافيا', 'Geography'); paint(); };
-  input.addEventListener('input', () => { typed = true; paint(); });
-  document.addEventListener('langchange', name);
-  name();
+  document.addEventListener('langchange', paint);
+  paint();
 }
 
 /* ---------- فهرس الصفحات القانونية ---------- */
