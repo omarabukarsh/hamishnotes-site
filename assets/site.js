@@ -394,7 +394,7 @@ if (timer) {
   }
 }
 
-/* ---------- الأغلفة: ألوان التطبيق وتصاميمه (Covers.kt) بزوايا أكثر استدارة ---------- */
+/* ---------- الأغلفة: نفس الرسم والمقاسات في التطبيق (Covers.kt) ---------- */
 const big = $('#cover');
 if (big) {
   const COLORS = ['#1265DB', '#24406E', '#33373F', '#2F5D50', '#5E7D63', '#2F7A7A', '#7A2E3B', '#6B4A7A', '#C8664A', '#E8806C', '#D9A53A', '#C9B48E', '#FBBF2E', '#E8523A', '#2D5B8C', '#353535'];
@@ -406,19 +406,18 @@ if (big) {
   let n = 0;
   function cover(kind, c, title) {
     const id = 'c' + n++, flat = ['flat', 'label', 'band', 'ribbon'].includes(kind);
-    const H = flat ? 214 : 206, f = flat ? face(164, 214, 18, 22) : face(164, 206, 18, 24);
+    const H = flat ? 214 : 206, f = flat ? face(164, 214, 3, 11) : face(164, 206, 7, 22);
     let s = `<svg viewBox="0 0 168 218" aria-hidden="true"><defs><clipPath id="${id}"><path d="${f}"/></clipPath>
 <linearGradient id="${id}g" x2="1" y2="1"><stop stop-color="#fff" stop-opacity=".22"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-opacity=".16"/></linearGradient>
 <linearGradient id="${id}s"><stop stop-opacity=".1"/><stop offset=".7" stop-color="#fff" stop-opacity=".1"/><stop offset="1" stop-opacity=".28"/></linearGradient></defs>`;
-    if (!flat) s += `<path d="${face(164, 206, 18, 24, 8)}" fill="${dk(c, .7)}"/><path d="${face(162, 206, 18, 24, 5)}" fill="#F4EFE3"/>`;
+    if (!flat) s += `<path d="${face(164, 206, 7, 22, 8)}" fill="${dk(c, .7)}"/><path d="${face(162, 206, 7, 22, 5)}" fill="#F4EFE3"/>`;
     s += `<path d="${f}" fill="${c}"/>${flat ? '' : `<path d="${f}" fill="url(#${id}g)"/>`}<g clip-path="url(#${id})">`;
     if (flat) s += `<path d="M0 0H16V214H0Z" fill="${dk(c, .8)}"/><path d="M16.8 0V214" stroke="#fff" stroke-opacity=".3" stroke-width="1.2"/>`;
     else if (kind === 'cloth') s += `<path d="M0 0H40V206H0Z" fill="#1F2340" fill-opacity=".55"/><path d="M0 0H40V206H0Z" fill="url(#${id}s)"/><path d="M40 0V206" stroke="#fff" stroke-opacity=".3"/>`;
     else s += `<path d="M0 0H24V206H0Z" fill="${dk(c, .86)}"/><path d="M0 0H24V206H0Z" fill="url(#${id}s)"/><path d="M24.5 0V206" stroke="#fff" stroke-opacity=".25"/>`;
-    if (kind === 'label') s += '<rect x="34" y="34" width="112" height="48" rx="12" fill="#F7F3EA"/><rect x="38" y="38" width="104" height="40" rx="9" fill="none" stroke="#000" stroke-opacity=".13" stroke-width=".8"/>';
+    if (kind === 'label') s += '<rect x="34" y="34" width="112" height="48" rx="5" fill="#F7F3EA"/><rect x="38" y="38" width="104" height="40" rx="3" fill="none" stroke="#000" stroke-opacity=".13" stroke-width=".8"/>';
     if (kind === 'band') s += '<path d="M142 0h7V214h-7Z" fill="#181D26"/><path d="M142 0h1.4V214H142Z" fill="#fff" fill-opacity=".12"/>';
-    const mark = lum(c) > .3 && parseInt(c.substr(1, 2), 16) > 204 ? '#2D5B8C' : '#E8523A';
-    if (kind === 'ribbon') s += `<path d="M118 0H132V52L125 45L118 52Z" stroke-width="4" stroke-linejoin="round" stroke="${mark}" fill="${mark}"/>`;
+    if (kind === 'ribbon') s += `<path d="M118 0H132V52L125 45L118 52Z" fill="${lum(c) > .3 && parseInt(c.substr(1, 2), 16) > 204 ? '#2D5B8C' : '#E8523A'}"/>`;
     s += '</g><g stroke="#fff" fill="none" stroke-linecap="round">';
     if (kind === 'classic') s += `<path d="M38 ${H - 58}H146" stroke-opacity=".7"/><path d="M38 ${H - 54}H146" stroke-opacity=".4"/>`;
     if (kind === 'cloth') s += `<path d="M52 ${H - 66}H146M52 ${H - 30}H146" stroke-opacity=".55"/>`;
